@@ -1,0 +1,89 @@
+'use strict';
+
+// Win32 常量（纯数字，不依赖 koffi，方便跨平台单测）
+
+// 鼠标
+const MOUSEEVENTF = {
+  MOVE: 0x0001,
+  LEFTDOWN: 0x0002,
+  LEFTUP: 0x0004,
+  RIGHTDOWN: 0x0008,
+  RIGHTUP: 0x0010,
+  MIDDLEDOWN: 0x0020,
+  MIDDLEUP: 0x0040,
+  XDOWN: 0x0080,
+  XUP: 0x0100,
+  WHEEL: 0x0800,
+  HWHEEL: 0x1000,
+};
+
+// 键盘
+const KEYEVENTF = {
+  EXTENDEDKEY: 0x0001,
+  KEYUP: 0x0002,
+  UNICODE: 0x0004,
+  SCANCODE: 0x0008,
+};
+
+const INPUT_MOUSE = 0;
+const INPUT_KEYBOARD = 1;
+
+// 窗口
+const SW = {
+  HIDE: 0,
+  SHOWNORMAL: 1,
+  SHOWMINIMIZED: 2,
+  SHOWMAXIMIZED: 3,
+  SHOWNOACTIVATE: 4,
+  SHOW: 5,
+  MINIMIZE: 6,
+  RESTORE: 9,
+};
+
+const GW = {
+  HWNDNEXT: 2,
+  HWNDPREV: 3,
+  OWNER: 4,
+};
+
+const GWL_EXSTYLE = -20;
+const DWMWA_CLOAKED = 14;
+
+const WS_EX = {
+  TOOLWINDOW: 0x00000080,
+  APPWINDOW: 0x00040000,
+};
+
+// 进程
+const PROCESS_QUERY_LIMITED_INFORMATION = 0x1000;
+
+// GDI
+const BI_RGB = 0;
+const DIB_RGB_COLORS = 0;
+
+// 屏幕
+const SM = {
+  XVIRTUALSCREEN: 76,
+  YVIRTUALSCREEN: 77,
+  CXVIRTUALSCREEN: 78,
+  CYVIRTUALSCREEN: 79,
+};
+
+const VK_MENU = 0x12;
+
+module.exports = {
+  MOUSEEVENTF,
+  KEYEVENTF,
+  INPUT_MOUSE,
+  INPUT_KEYBOARD,
+  SW,
+  GW,
+  GWL_EXSTYLE,
+  DWMWA_CLOAKED,
+  WS_EX,
+  PROCESS_QUERY_LIMITED_INFORMATION,
+  BI_RGB,
+  DIB_RGB_COLORS,
+  SM,
+  VK_MENU,
+};

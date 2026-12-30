@@ -1,0 +1,41 @@
+# 依赖
+node_modules/
+
+# 运行期数据：已配对设备记录里有会话 token 和设备 IP，绝不能提交
+data/
+data/devices.json
+
+# 本机编译产物（npm run build:helper 生成，随架构变化）
+native/touchpad-helper
+
+# 打包产物（npm run build:app / build:win 生成）
+dist/
+*-unpacked/
+builder-debug.yml
+*.dmg
+*.exe
+*.zip
+*.blockmap
+
+# 日志、崩溃转储、调试文件
+*.log
+*.log.*
+logs/
+crashpad/
+*.crash
+core.*
+
+# 临时文件与截图过程文件
+*.tmp
+*.tmp-*
+.tmp-preview/
+.screenshots/
+*.pid
+
+# 编辑器 / 工具缓存
+.trae/
+.vscode/
+.idea/
+.DS_Store
+._*
+*~

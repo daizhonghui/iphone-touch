@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'" />
+  <title>手机触控板</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <span class="dot" id="dot"></span>
+    <div class="identity">
+      <div class="title" id="hostName">正在启动服务…</div>
+      <div class="sub" id="statusText">准备中</div>
+    </div>
+    <span class="ver" id="version"></span>
+  </header>
+
+  <main>
+    <section class="qrCard" id="qrCard">
+      <div class="qrBox" id="qrBox">
+        <div class="qrPlaceholder" id="qrPlaceholder">二维码生成中…</div>
+        <img id="qr" alt="配对二维码" hidden />
+      </div>
+      <p class="qrHint">手机连同一个 Wi-Fi，用相机扫码即可当触控板使用。<br />
+        二维码是一次性的：配对成功后自动刷新。</p>
+    </section>
+
+    <section class="urlCard">
+      <label class="urlLabel">配对地址</label>
+      <div class="urlRow">
+        <code id="pairUrl">—</code>
+        <button class="ghost" id="btnCopy" type="button">复制</button>
+      </div>
+      <label class="urlLabel">手机端地址（配对后可直接访问）</label>
+      <div class="urlRow">
+        <code id="listenUrl">—</code>
+        <button class="ghost" id="btnOpen" type="button">本机打开</button>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="stat">
+        <span class="statValue" id="deviceCount">0</span>
+        <span class="statLabel">已配对手机</span>
+      </div>
+      <div class="stat">
+        <span class="statValue" id="trustState">—</span>
+        <span class="statLabel">输入注入</span>
+      </div>
+      <div class="stat">
+        <span class="statValue" id="platform">Windows</span>
+        <span class="statLabel">被控端</span>
+      </div>
+    </section>
+
+    <section class="listCard" id="pendingCard" hidden>
+      <div class="listHead">
+        <span class="listTitle">有新设备请求连接</span>
+        <span class="listCount" id="pendingHint">60 秒内不处理按拒绝处理</span>
+      </div>
+      <ul class="rows" id="pendingList"></ul>
+    </section>
+
+    <section class="listCard">
+      <div class="listHead">
+        <span class="listTitle">已配对手机</span>
+        <span class="listCount" id="pairedHint">0 台</span>
+      </div>
+      <ul class="rows" id="deviceList"></ul>
+      <p class="empty" id="deviceEmpty">还没有已配对的手机，用手机扫上面的二维码即可。</p>
+    </section>
+
+    <p class="notice" id="notice" hidden></p>
+
+    <div class="banner" id="firewall" hidden>
+      <div>
+        <strong>手机打不开页面？</strong>
+        <p>多半是 Windows 防火墙没放行本程序。点右侧按钮会自动弹 UAC 授权并加上入站规则（TCP 8788）。</p>
+      </div>
+      <button class="primary" id="btnFirewall" type="button">防火墙放行</button>
+    </div>
+
+    <div class="banner error" id="errorBanner" hidden>
+      <div>
+        <strong>服务没有正常运行</strong>
+        <p id="errorText"></p>
+      </div>
+      <button class="primary" id="btnRetry" type="button">重试</button>
+    </div>
+
+    <section class="logCard">
+      <div class="logHead">
+        <span>服务日志</span>
+        <div class="logActions">
+          <button class="ghost" id="btnLogDir" type="button">打开日志目录</button>
+        </div>
+      </div>
+      <pre id="log"></pre>
+    </section>
+  </main>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0f14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>手机触控板</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icon-180.png" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <span class="dot" id="dot"></span>
+      <div class="identity">
+        <div class="title" id="hostName">正在连接…</div>
+        <div class="sub" id="statusText">准备中</div>
+      </div>
+      <button class="iconBtn" id="btnRefresh" type="button" aria-label="刷新应用列表">⟳</button>
+      <button class="iconBtn" id="btnSettings" type="button" aria-label="手感设置">⚙︎</button>
+    </header>
+
+    <div class="banner" id="permBanner" hidden>
+      <div class="bannerText">
+        <strong>缺少「辅助功能」权限</strong>
+        <p>鼠标和键盘注入会被系统拦截。请在电脑的 系统设置 → 隐私与安全性 → 辅助功能 中，勾选运行本服务的「终端」，然后回到这里点「重试」。</p>
+      </div>
+      <div class="bannerActions">
+        <button class="primary" id="btnGrant" type="button">去授权</button>
+        <button class="ghost" id="btnRetryPerm" type="button">重试</button>
+      </div>
+    </div>
+
+    <div class="padWrap" id="padWrap">
+      <section class="pad" id="pad" aria-label="触控区">
+        <div class="padHint" id="padHint">
+          <span>单指移动 · 轻点左键 · 双击打开<br />双指轻点右键 · 双指滑动滚动 · 长按拖拽<br />三指上滑调度中心 · 下滑窗口视图 · 左右切桌面</span>
+        </div>
+        <div class="padCursor" id="padCursor"></div>
+      </section>
+      <button class="inputBtn" id="btnText" type="button" aria-label="打开文字输入面板，输入后发送到电脑光标位置">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <rect x="2.2" y="6.2" width="19.6" height="11.6" rx="2.2" />
+          <rect x="4.9" y="9" width="1.9" height="1.9" rx="0.6" />
+          <rect x="8.3" y="9" width="1.9" height="1.9" rx="0.6" />
+          <rect x="11.7" y="9" width="1.9" height="1.9" rx="0.6" />
+          <rect x="15.1" y="9" width="1.9" height="1.9" rx="0.6" />
+          <rect x="18.5" y="9" width="0.6" height="1.9" rx="0.3" />
+          <rect x="7.4" y="13" width="9.2" height="2" rx="0.8" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="keysRow">
+      <section class="keys" id="keys" aria-label="快捷键"></section>
+      <button class="keysToggle" id="btnKeysToggle" type="button" aria-label="展开快捷键" aria-expanded="false" aria-controls="keys">
+        <span class="chev" aria-hidden="true">▾</span>
+      </button>
+    </div>
+
+    <section class="appsWrap" id="appsWrap">
+      <button class="appsHead" id="btnAppsToggle" type="button" aria-expanded="false" aria-controls="appsBody">
+        <span class="appsTitle">正在运行的应用</span>
+        <span class="muted" id="appsCount"></span>
+        <span class="chev" aria-hidden="true">▾</span>
+      </button>
+      <div class="appsBody" id="appsBody" hidden>
+        <div class="apps" id="apps">
+          <div class="empty">连接后自动加载…</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="sheet" id="sheet" hidden>
+    <div class="sheetCard">
+      <div class="sheetHead">
+        <strong>手感设置</strong>
+        <button class="iconBtn small" id="btnCloseSheet" type="button" aria-label="关闭">✕</button>
+      </div>
+
+      <div class="field">
+        <div class="fieldTop">
+          <span>光标速度</span>
+          <output id="cursorSpeedVal">1.00×</output>
+        </div>
+        <input id="cursorSpeed" type="range" min="0.5" max="2" step="0.05" value="1" />
+        <div class="fieldHint">默认 1.00× 已调好：慢速更精细（点小按钮），快速能划过整屏</div>
+      </div>
+
+      <div class="field">
+        <div class="fieldTop">
+          <span>滚动速度</span>
+          <output id="scrollSpeedVal">1.00×</output>
+        </div>
+        <input id="scrollSpeed" type="range" min="0.5" max="2" step="0.05" value="1" />
+        <div class="fieldHint">同时影响双指滚动距离与松手后的惯性滑行距离</div>
+      </div>
+
+      <button class="primary" id="btnResetSettings" type="button">恢复默认</button>
+    </div>
+  </div>
+
+  <div class="sheet" id="textSheet" hidden>
+    <div class="sheetCard">
+      <div class="sheetHead">
+        <strong>文字输入</strong>
+        <button class="iconBtn small" id="btnCloseText" type="button" aria-label="关闭">✕</button>
+      </div>
+
+      <textarea id="textInput" rows="3" placeholder="在这里输入要打到电脑光标位置的文字"></textarea>
+
+      <div class="sheetActions">
+        <button class="ghost" id="btnTextCancel" type="button">取消</button>
+        <button class="primary" id="btnTextSend" type="button">输入到电脑</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

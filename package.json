@@ -1,0 +1,94 @@
+{
+  "name": "phone-touch",
+  "version": "0.2.1",
+  "private": true,
+  "description": "把手机当电脑触控板：触控手势 + 快捷键 + 一键把应用切到前台（macOS / Windows）",
+  "main": "win/main.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/",
+    "build:helper": "bash bin/build-helper.sh",
+    "build:app": "bash bin/build-app.sh",
+    "build:win": "bash bin/build-win.sh",
+    "verify:win": "node bin/verify-win-dist.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "touchpad",
+    "macos",
+    "windows",
+    "cgevent",
+    "sendinput",
+    "pwa",
+    "websocket"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "koffi": "^3.6.0",
+    "qrcode": "^1.5.4",
+    "qrcode-terminal": "^0.12.0",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "png-to-ico": "^2.1.8"
+  },
+  "build": {
+    "appId": "com.phonetouchpad.app",
+    "productName": "PhoneTouch",
+    "directories": {
+      "output": "dist/setup",
+      "buildResources": "build"
+    },
+    "asar": false,
+    "files": [
+      "win/**/*",
+      "server/**/*",
+      "public/**/*",
+      "package.json",
+      "!node_modules/@koromix/koffi-darwin-*/**",
+      "!node_modules/@koromix/koffi-linux-*/**",
+      "!node_modules/@koromix/koffi-freebsd-*/**",
+      "!node_modules/@koromix/koffi-openbsd-*/**",
+      "!node_modules/@koromix/koffi-android-*/**",
+      "!node_modules/@koromix/koffi-win32-ia32/**",
+      "!node_modules/@koromix/koffi-win32-arm64/**",
+      "!**/*.map"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false,
+      "artifactName": "${productName}-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": true,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "手机触控板",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "include": "build/installer.nsh",
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}
