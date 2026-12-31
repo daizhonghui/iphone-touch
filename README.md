@@ -90,7 +90,7 @@ ELECTRON_MIRROR=https://github.com/electron/electron/releases/download/ npm run 
 
 ## 已知限制
 
-- **Windows 未经真机验证**：Windows 侧目前只有单测与静态检查覆盖，`SendInput` 注入、窗口枚举与唤窗、图标提取、NSIS 安装 / 卸载、防火墙规则等未在真实 Windows 上执行过。遇到问题请附 `%APPDATA%\PhoneTouchpad\logs\` 反馈。
+- **Windows 已在真机安装使用**：Windows 10/11 x64 上已完成实际安装与日常使用（配对、光标与滚动、手势、应用切换、文字输入），不再局限于单测与静态检查。卸载与部分边缘场景的覆盖仍不完整，遇到问题请附 `%APPDATA%\PhoneTouchpad\logs\` 反馈。
 - **未签名分发**：macOS 产物为 ad-hoc 签名，Gatekeeper 会拦一次，且重打包后辅助功能授权可能失效；Windows 安装包未签名，会被 SmartScreen 拦一次。
 - **手机端是 HTTP**：局域网内非安全上下文，没有 Service Worker 与离线缓存，也无法网页录音 —— 语音输入请用手机键盘自带的听写。
 - **必须同一局域网**：手机与电脑需在同一 Wi-Fi 或手机热点下，路由器开启 AP 隔离 / 客户端隔离时无法互访。
